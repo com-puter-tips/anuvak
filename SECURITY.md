@@ -78,7 +78,7 @@ Nothing is copied to other devices by the browser. Passwords are never spoken or
 - That recognition stays on the device is a promise of the browser. Anuvak checks that the browser makes it and cannot check what the browser then does.
 - Code from a page that goes to an AI with a fix question can contain text that tries to give the AI orders. The answer can therefore be wrong or misleading. It is marked as AI advice and nothing in it is run, so check it before you use it.
 - Any program that runs under your user account can talk to the bridge for AI tools while the connection is on. Such a program still needs your yes for every site. An AI tool that got the text of a page can send it on.
-- Safari is not covered by the tests.
+- Safari itself is not covered by the automated tests. Its engine is: the suites that drive pages through a stand-in for the extension interface pass on WebKit 26.6 in the build that Playwright ships (see TESTING.md). The Safari package, its loading through Xcode, and the voices and keys of Safari on a Mac are not tested.
 
 ## Reporting a problem
 

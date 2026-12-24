@@ -3,6 +3,7 @@
 //   node scripts/test-all.mjs             all suites on Chromium and on Firefox
 //   node scripts/test-all.mjs chromium    the Chromium rows only
 //   node scripts/test-all.mjs firefox     the Firefox rows only
+//   ANUVAK_WEBKIT=/path/to/pw_run.sh node scripts/test-all.mjs webkit     the WebKit rows only (engine of Safari)
 //
 // Build first (node scripts/build.mjs). Chromium and Firefox come from Playwright:
 //   npx playwright install chromium firefox
@@ -16,6 +17,9 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const only = (process.argv[2] || '').toLowerCase();
 const FF = { ANUVAK_BROWSER: 'firefox' };
+// WebKit is the engine of Safari. Its rows test the engine as Playwright builds it, not Safari itself and not the
+// Safari package. They run only when ANUVAK_WEBKIT names that build (pw_run.sh on Linux), so a run without it is unchanged.
+const WK = { ANUVAK_BROWSER: 'webkit' };
 const rows = [
   ['chromium', 'Screen reader, mocked extension API', 'test/run.mjs', {}],
   ['chromium', 'Page checker, mocked extension API', 'test/audit.mjs', {}],
@@ -48,7 +52,14 @@ const rows = [
   ['firefox', 'AI help, stand-in background', 'test/ai.mjs', FF],
   ['firefox', 'Accuracy: W3C tests', 'test/fidelity.mjs', FF],
   ['firefox', 'Real add-on, Firefox package', 'test/firefox.mjs', {}],
-  ['firefox', 'Real add-on, strict privacy settings', 'test/firefox.mjs', { ANUVAK_STRICT: '1' }]
+  ['firefox', 'Real add-on, strict privacy settings', 'test/firefox.mjs', { ANUVAK_STRICT: '1' }],
+  ['webkit', 'Screen reader, mocked extension API', 'test/run.mjs', WK],
+  ['webkit', 'Page checker, mocked extension API', 'test/audit.mjs', WK],
+  ['webkit', 'Build guide checklist', 'test/guide.mjs', WK],
+  ['webkit', 'Touch controls, touch screen', 'test/touch.mjs', WK],
+  ['webkit', 'Translation, stand-in translator', 'test/translate.mjs', WK],
+  ['webkit', 'AI help, stand-in background', 'test/ai.mjs', WK],
+  ['webkit', 'Accuracy: W3C tests', 'test/fidelity.mjs', WK]
 ].filter((r) => !only || r[0] === only);
 
 if (!existsSync(join(root, 'dist', 'chrome', 'manifest.json'))) { console.log('Build first: node scripts/build.mjs'); process.exit(1); }
@@ -66,6 +77,14 @@ if (missing) {
   if (only === 'firefox') process.exit(1);
   console.log('Running the Chromium rows only. This run does not count as a test of both engines.\n');
   for (let i = rows.length - 1; i >= 0; i--) if (rows[i][0] === 'firefox') rows.splice(i, 1);
+}
+
+if (rows.some((r) => r[0] === 'webkit')) {
+  const wk = process.env.ANUVAK_WEBKIT || '';
+  if (!wk || !existsSync(wk)) {
+    if (only === 'webkit') { console.log('WebKit was not found. Install it with: npx playwright install webkit   and set ANUVAK_WEBKIT to the pw_run.sh of that build.'); process.exit(1); }
+    for (let i = rows.length - 1; i >= 0; i--) if (rows[i][0] === 'webkit') rows.splice(i, 1);
+  }
 }
 
 // One suite in its own process. A suite that hangs is stopped together with the browser it started.
@@ -89,7 +108,7 @@ for (const [engine, name, file, env] of rows) {
   const { code, out } = await run(file, env);
   const sum = [...out.matchAll(/(\d+) passed, (\d+) failed/g)].pop();
   const browser = (out.match(/^Browser: (.*)$/m) || [])[1] || '';
-  const version = (browser.match(/(Chromium|Firefox) [\d.]+/) || [])[0];
+  const version = (browser.match(/(Chromium|Firefox|WebKit) [\d.]+/) || [])[0];
   if (version && (!versions[engine] || !/\.0\.0\.0$/.test(version))) versions[engine] = version;   // extension pages report only the major version
   const ok = sum ? Number(sum[1]) : 0, bad = sum ? Number(sum[2]) : 0;
   const broken = !sum || code !== 0;

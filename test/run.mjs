@@ -317,7 +317,7 @@ await t.page.close();
   // Presses Alt+Shift+letter the way a keyboard does. Chromium acts on an access key when the character arrives, and
   // Playwright sends no character while Alt is down, so there the key events go through the DevTools protocol.
   const altShift = async (t, letter) => {
-    if (engineName === 'firefox') { await t.page.keyboard.press('Alt+Shift+' + letter); return; }
+    if (engineName !== 'chromium') { await t.page.keyboard.press('Alt+Shift+' + letter); return; }
     const cdp = await t.page.context().newCDPSession(t.page), send = (o) => cdp.send('Input.dispatchKeyEvent', o);
     const up = letter.toUpperCase(), key = { modifiers: 9, key: up, code: 'Key' + up, windowsVirtualKeyCode: up.charCodeAt(0) };
     await send({ type: 'rawKeyDown', modifiers: 1, key: 'Alt', code: 'AltLeft', windowsVirtualKeyCode: 18, location: 1 });
@@ -333,7 +333,9 @@ await t.page.close();
   // The browser itself: with Anuvak switched off, Alt+Shift+T follows the link that has the access key T.
   let t = await openFixture(browser, 'accesskey.html', { enabled: false });
   await altShift(t, 't'); await t.page.waitForTimeout(250);
-  c.eq(await hash(t), '#talk-opened', 'without Anuvak the browser follows the access key of the page, so the test can see it happen');
+  // The WebKit build that Playwright ships does not act on access keys from its keyboard, so this cannot be seen there.
+  if (engineName !== 'webkit') c.eq(await hash(t), '#talk-opened', 'without Anuvak the browser follows the access key of the page, so the test can see it happen');
+  else console.log('SKIP  on WebKit: the browser following an access key cannot be observed in this build');
   await t.page.close();
 
   // Screen reader key Alt+Shift on this kind of computer: the browser uses the same keys for access keys.
@@ -373,7 +375,7 @@ await t.page.close();
   await t.page.waitForTimeout(400);
   c.eq(await attrs(t), 't/- V/- \u00f8/-', 'switching Anuvak off gives the page its access keys back');
   await altShift(t, 't'); await t.page.waitForTimeout(250);
-  c.eq(await hash(t), '#talk-opened', 'and the browser follows the access key of the page again');
+  if (engineName !== 'webkit') c.eq(await hash(t), '#talk-opened', 'and the browser follows the access key of the page again');
   c.eq(t.errors.length, 0, 'access keys: no script errors', t.errors);
   await t.page.close();
 

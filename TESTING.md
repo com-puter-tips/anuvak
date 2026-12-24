@@ -464,6 +464,30 @@ The phone and tablet checks run in desktop browsers that act as a touch screen. 
 - `web-ext lint` for the Firefox package.
 - Real translations. See the note under the results of version 1.9.0: the translator is a stand-in. A real translation in Chrome or Edge, with real translation packs and a voice of the speech language, has not been run or listened to.
 
+## WebKit, the engine of Safari
+
+Added on December 23, 2026, after 1.17.0 was packaged. The code of the extension is unchanged. Only the tests learned a third engine.
+
+The suites that drive pages through a stand-in for the extension interface also run on WebKit, the engine inside Safari, in the build that Playwright ships for Linux. On WebKit 26.6 all seven rows pass: 522 checks passed, 0 failed.
+
+| Row | Passed | Failed |
+|---|---|---|
+| Screen reader, mocked extension API | 143 | 0 |
+| Page checker, mocked extension API | 62 | 0 |
+| Build guide checklist | 38 | 0 |
+| Touch controls, touch screen | 65 | 0 |
+| Translation, stand-in translator | 58 | 0 |
+| AI help, stand-in background | 153 | 0 |
+| Accuracy: W3C tests | 3 | 0 |
+
+In the accuracy row, 454 of 460 W3C name cases and 271 of 271 role cases match.
+
+To run these rows: `npx playwright install webkit`, then `ANUVAK_WEBKIT=/path/to/pw_run.sh node scripts/test-all.mjs webkit`. Without `ANUVAK_WEBKIT` the runner leaves them out, so a run on Chromium and Firefox is the same as before.
+
+- **Not tested.** Safari itself. These rows do not load the Safari package, so no popup, settings page, PDF reader, reading view, document checker or background script runs in them. The Xcode wrapper, the Mac app and the app for iPhone and iPad. The voices of Safari and its keys on a Mac. VoiceOver running beside Anuvak.
+- **Two checks are skipped on WebKit.** The screen reader row first shows that the browser follows an access key of the page when Anuvak is off. This WebKit build does not act on access keys from the test keyboard, so that cannot be shown there. The checks of what Anuvak does with access keys run and pass.
+- The self-test below is still the way to check a real Safari.
+
 ## The self-test in your own browser
 
 Load the package and open the self-test. It runs inside the browser, takes a few seconds and lists every check as PASS, FAIL or NOTE. Use **Copy results** to share them.

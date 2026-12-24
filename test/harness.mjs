@@ -13,7 +13,9 @@ try { pw = require('playwright'); } catch (e) { pw = require('/opt/npm-tools/nod
 const pwFirefox = process.env.ANUVAK_PLAYWRIGHT ? require(process.env.ANUVAK_PLAYWRIGHT) : pw;
 // The suites that drive pages through the mocked extension API run on either engine. Set ANUVAK_BROWSER=firefox
 // to run them on the Mozilla engine, and ANUVAK_FIREFOX to a Firefox binary if Playwright cannot find its own.
-export const engineName = process.env.ANUVAK_BROWSER === 'firefox' ? 'firefox' : 'chromium';
+// ANUVAK_BROWSER=webkit runs them on WebKit, the engine of Safari, as Playwright builds it. That is the engine only:
+// Safari itself, its extension loader and its voices are not part of it. ANUVAK_WEBKIT is the path of that build.
+export const engineName = process.env.ANUVAK_BROWSER === 'firefox' ? 'firefox' : process.env.ANUVAK_BROWSER === 'webkit' ? 'webkit' : 'chromium';
 const firefoxOptions = (opts) => Object.assign({}, opts, process.env.ANUVAK_FIREFOX ? { executablePath: process.env.ANUVAK_FIREFOX } : {});
 export const firefox = { launch: (opts) => pwFirefox.firefox.launch(firefoxOptions(opts)), launchPersistentContext: (dir, opts) => pwFirefox.firefox.launchPersistentContext(dir, firefoxOptions(opts)) };
 // ANUVAK_CHROMIUM is the path of another Chromium or Chrome binary to test with.
@@ -25,14 +27,16 @@ const chromiumOptions = (opts) => {
   return out;
 };
 export const realChromium = { launch: (opts) => pw.chromium.launch(chromiumOptions(opts)), launchPersistentContext: (dir, opts) => pw.chromium.launchPersistentContext(dir, chromiumOptions(opts)) };
-export const chromium = engineName === 'firefox' ? firefox : realChromium;
+const webkitOptions = (opts) => Object.assign({}, opts, process.env.ANUVAK_WEBKIT ? { executablePath: process.env.ANUVAK_WEBKIT } : {});
+export const webkit = { launch: (opts) => pw.webkit.launch(webkitOptions(opts)), launchPersistentContext: (dir, opts) => pw.webkit.launchPersistentContext(dir, webkitOptions(opts)) };
+export const chromium = engineName === 'firefox' ? firefox : engineName === 'webkit' ? webkit : realChromium;
 // The Chromium that Playwright ships, whatever browser is under test. The tests print their PDF fixtures
 // with it, because an old Chromium cannot make an untagged PDF on request.
 export const fixtureChromium = pw.chromium;
 // Starts the selected engine and prints which browser the suite runs on.
 export async function launchEngine() {
   const browser = await chromium.launch();
-  console.log('Browser: ' + (engineName === 'firefox' ? 'Firefox ' : 'Chromium ') + browser.version());
+  console.log('Browser: ' + ({ firefox: 'Firefox ', webkit: 'WebKit ', chromium: 'Chromium ' })[engineName] + browser.version());
   return browser;
 }
 export const here = dirname(fileURLToPath(import.meta.url));
