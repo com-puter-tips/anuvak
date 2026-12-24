@@ -456,7 +456,7 @@ scripts/checksums.mjs  compares the bundled libraries with their recorded SHA-25
 SECURITY.md         what Anuvak can do, what protects you, how to report a problem, and a checklist for publishing
 scripts/store-shots.mjs  retakes the six store screenshots from the built Chrome package
 scripts/promo.mjs   redraws the two store promo images from the icon and the name
-store/              listing text, privacy policy, review answers, screenshots and the publishing checklist
+store/              the privacy policy (listing texts, screenshots and review answers are kept by the publisher)
 scripts/safari.sh   wraps the Safari build in an Xcode project with a Mac app and an iPhone and iPad app
 src/voice/          the built-in voice: SVOX Pico as WebAssembly, US English data, player (Apache License 2.0)
 test/               Playwright tests and fixture pages
@@ -514,4 +514,4 @@ Not tested: the setting aside of access keys on a real Mac (real key presses wer
 
 ## Publishing
 
-Everything the stores ask for is in `store/`: listing text, privacy policy, answers for the review forms, six screenshots, two promo images and a step by step checklist in `store/SUBMIT.md`. One Chrome Web Store listing reaches Chrome, Brave, Vivaldi and Arc, and Opera and Edge users can install from it too. Edge, Firefox, Opera and Safari each have their own store and package.
+The privacy policy is in `store/PRIVACY.md`. The listing texts, the answers for the review forms, the screenshots and the promo images are kept by the publisher and are not part of this repository. One Chrome Web Store listing reaches Chrome, Brave, Vivaldi and Arc, and Opera and Edge users can install from it too. Edge, Firefox, Opera and Safari each have their own store and package.
