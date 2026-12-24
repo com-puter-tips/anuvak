@@ -19,7 +19,7 @@ PLATFORM=""
 xcrun "$TOOL" dist/safari \
   --project-location safari-app \
   --app-name "Anuvak" \
-  --bundle-identifier "${BUNDLE_ID:-com.example.anuvak}" \
+  --bundle-identifier "${BUNDLE_ID:-com.puter.tips.anuvak}" \
   $PLATFORM --copy-resources --no-open --no-prompt --force
 echo "Done. Open the Xcode project inside safari-app."
 echo "Mac: choose the macOS scheme, press Run, then turn Anuvak on in Safari Settings, Extensions."

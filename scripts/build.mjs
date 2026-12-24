@@ -35,7 +35,7 @@ const targets = {
     optional_permissions: ['nativeMessaging'],
     content_security_policy: CSP,
     browser_specific_settings: {
-      gecko: { id: 'anuvak-screen-reader@anuvak.invalid', strict_min_version: '128.0', data_collection_permissions: { required: ['none'], optional: ['websiteContent'] } },
+      gecko: { id: 'anuvak@com.puter.tips', strict_min_version: '128.0', data_collection_permissions: { required: ['none'], optional: ['websiteContent'] } },
       // Marks the add-on as made for Firefox for Android too, so addons.mozilla.org offers it on phones and tablets.
       gecko_android: { strict_min_version: '128.0' }
     }
