@@ -76,5 +76,6 @@ LIMITS
 
 **Screenshots (1280 by 800):** `store/screenshots/1-screen-reader.png` to `6-manual-review.png`. The Chrome Web Store takes at most five, so leave one out there. Retake them with `node scripts/store-shots.mjs`.
 **Promo images:** `store/promo-small-440x280.png`, `store/promo-marquee-1400x560.png`. Redraw them with `node scripts/promo.mjs`.
+**Store icon (128 by 128 pixels):** `store/store-icon-128x128.png`. The artwork is 96 by 96 pixels with 16 transparent pixels on each side, as the Chrome Web Store image guidelines ask for a square icon.
 
 **For the store forms:** support email mail.com.puter.tips@gmail.com. Homepage and source code: https://github.com/com-puter-tips/anuvak. Privacy policy: https://github.com/com-puter-tips/anuvak/blob/main/store/PRIVACY.md. The two links work once the repository is public.

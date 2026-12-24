@@ -35,6 +35,8 @@ Anuvak does not collect, store on any server, sell or share personal data. There
 
 **Translation.** If you choose a speech language, Anuvak asks the translator that is built into Chrome or Edge to translate the text it reads. That translator runs on your device, and Anuvak does not send the text anywhere. The browser itself downloads a translation pack from its maker the first time a language is used. To find out which language a page is written in, Anuvak asks the language detector of the browser, which also runs on your device.
 
+**Chrome Web Store.** Anuvak's use of information adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements. Content of the pages you read leaves your device only through the optional features described above, when you start them: the picture or text you ask AI help about, sent with your own key to the AI service you chose, and the host names of links, sent to the name service you chose. It is used only to carry out the command you gave. It is not sold, not used for advertising, not used to decide on credit or lending, and not read by anyone on the developer's side, because none of it reaches the developer.
+
 **Permissions.** Access to all websites is needed because a screen reader has to work on every page. Storage keeps your settings. The text to speech permission lets Chromium browsers speak.
 
 **Contact:** mail.com.puter.tips@gmail.com
