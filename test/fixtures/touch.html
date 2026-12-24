@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Touch test page</title>
+<style>body { font: 16px/1.5 sans-serif; margin: 12px; } .tall { height: 900px; } button, input { font: inherit; padding: 8px 12px; }</style>
+</head>
+<body>
+<h1>Touch test page</h1>
+<p>First paragraph of plain text.</p>
+<p><a id="link" href="#target">Go to target</a></p>
+<h2>Second section</h2>
+<p><button id="btn" type="button">Press me</button></p>
+<p><label><input id="box" type="checkbox"> Agree to terms</label></p>
+<p><label for="field">Your name</label> <input id="field" type="text"></p>
+<h2>Third section</h2>
+<p>Filler one.</p>
+<div class="tall"></div>
+<h2 id="target">Target heading</h2>
+<p id="last">Last line of the page.</p>
+<script>
+window.__hits = { link: 0, btn: 0, box: 0, down: 0, touch: 0 };
+document.getElementById('link').addEventListener('click', () => { window.__hits.link++; });
+document.getElementById('btn').addEventListener('click', () => { window.__hits.btn++; });
+document.getElementById('box').addEventListener('change', () => { window.__hits.box++; });
+document.addEventListener('pointerdown', () => { window.__hits.down++; });
+document.addEventListener('touchstart', () => { window.__hits.touch++; }, { passive: true });
+</script>
+</body>
+</html>

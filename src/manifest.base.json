@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Anuvak Screen Reader & Accessibility Checker",
+  "short_name": "Anuvak",
+  "version": "1.17.0",
+  "description": "A free screen reader for web pages and PDFs with browse mode and quick navigation keys, plus page accessibility checks.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Anuvak",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "all_frames": true,
+      "match_about_blank": true,
+      "run_at": "document_start",
+      "js": [
+        "content/core.js",
+        "content/a11y.js",
+        "content/speech.js",
+        "content/translate.js",
+        "content/buffer.js",
+        "content/ui.js",
+        "content/reader.js",
+        "content/focus.js",
+        "content/ai.js",
+        "content/keys.js",
+        "content/touch.js",
+        "content/rules.js",
+        "content/audit.js",
+        "content/mcp.js",
+        "content/read.js",
+        "content/dictate.js",
+        "content/main.js"
+      ]
+    }
+  ],
+  "commands": {
+    "toggle-screen-reader": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Turn the screen reader on or off"
+    }
+  }
+}

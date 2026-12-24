@@ -1,0 +1,9 @@
+/* Anuvak dictation window */
+body.dictate main { max-width: 34rem; margin: 0 auto; padding: 0.8rem 1rem; }
+body.dictate h1 { font-size: 1.3rem; margin: 0 0 0.3rem; }
+body.dictate textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; font-size: 1.1rem; line-height: 1.5; padding: 0.5rem; margin-top: 0.3rem; }
+body.dictate #interim { min-height: 1.4em; font-style: italic; margin: 0.3rem 0; }
+body.dictate #status { font-weight: 600; min-height: 1.4em; }
+body.dictate.listening #status::before { content: ''; display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; background: #b00020; margin-right: 0.5em; }
+body.dictate .row button { margin: 0.2rem 0.3rem 0.2rem 0; }
+body.dictate button.main { font-weight: 700; }

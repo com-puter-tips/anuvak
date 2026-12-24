@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuvak</title>
+<link rel="stylesheet" href="../ui.css">
+</head>
+<body class="popup">
+<main>
+  <h1>Anuvak</h1>
+  <button id="toggle" type="button" class="primary" aria-pressed="true">Screen reader is on</button>
+  <p id="access" class="card" hidden>Anuvak is not allowed to read websites yet. <button id="grant" type="button">Allow on all websites</button></p>
+  <button id="pause" type="button" aria-pressed="false" hidden>Pause on this site</button>
+  <label for="rate">Speech rate <output id="rateOut" for="rate"></output></label>
+  <input id="rate" type="range" min="0.5" max="4" step="0.1">
+  <label for="voice">Voice</label>
+  <select id="voice"></select>
+  <div class="row">
+    <button id="sayAll" type="button">Read from cursor</button>
+    <button id="elements" type="button">Elements list</button>
+  </div>
+  <label for="touchBar">Touch controls on the page</label>
+  <select id="touchBar">
+    <option value="auto">Automatic: phones and tablets</option>
+    <option value="on">Always show</option>
+    <option value="off">Never show</option>
+  </select>
+  <button id="pdf" type="button">Open this PDF in the Anuvak reader</button>
+  <div id="fileNotice" class="notice" hidden>
+    <p>Files on this computer are blocked for Anuvak. Open the extension settings, choose Details for Anuvak and turn on Allow access to file URLs.</p>
+    <button id="fileSettings" type="button">Open the extension settings</button>
+  </div>
+  <div id="aiBox" hidden>
+  <h2>AI help</h2>
+  <div class="row">
+    <button id="aiDescribe" type="button">Describe the picture</button>
+    <button id="aiSummary" type="button">Sum up this page</button>
+  </div>
+  </div>
+  <h2>Page tools</h2>
+  <button id="readView" type="button">Read this page aloud in the reading view</button>
+  <button id="dictate" type="button">Dictate into the text field that has the focus</button>
+  <button id="check" type="button">Check this page</button>
+  <button id="docs" type="button">Check a Word or PowerPoint file</button>
+  <label for="simulation">Vision simulation</label>
+  <select id="simulation"></select>
+  <fieldset>
+    <legend>Show on page</legend>
+    <label><input type="checkbox" data-overlay="headings"> Headings</label>
+    <label><input type="checkbox" data-overlay="landmarks"> Landmarks</label>
+    <label><input type="checkbox" data-overlay="taborder"> Tab order</label>
+    <label><input type="checkbox" data-overlay="alt"> Image alt text</label>
+  </fieldset>
+  <p id="status" role="status"></p>
+  <p><a id="options" href="../options/options.html" target="_blank">Options and keyboard help</a></p>
+  <p><a id="privacy" href="../privacy/privacy.html" target="_blank">Privacy and security: what leaves this computer</a></p>
+  <p><a id="selftest" href="../selftest/selftest.html" target="_blank">Run the self-test in this browser</a></p>
+</main>
+<script src="../content/core.js"></script>
+<script src="../content/a11y.js"></script>
+<script src="../content/speech.js"></script>
+<script src="../content/translate.js"></script>
+<script src="../content/buffer.js"></script>
+<script src="../content/ui.js"></script>
+<script src="../content/reader.js"></script>
+<script src="../content/focus.js"></script>
+<script src="../content/ai.js"></script>
+<script src="../content/keys.js"></script>
+<script src="../content/main.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

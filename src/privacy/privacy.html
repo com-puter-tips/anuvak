@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuvak privacy and security</title>
+<link rel="stylesheet" href="../ui.css">
+</head>
+<body>
+<main>
+  <h1>Anuvak privacy and security</h1>
+  <p class="muted">This page is made from your settings as they are now. Nothing on it is sent anywhere. Change a setting on the <a href="../options/options.html">options page</a>.</p>
+  <h2>Right now</h2>
+  <ul id="now"><li>Loading.</li></ul>
+  <h2>What Anuvak keeps</h2>
+  <ul id="kept"><li>Loading.</li></ul>
+  <p id="actions"></p>
+  <p id="status" role="status" class="muted"></p>
+  <h2>Every setting, and what it means</h2>
+  <p class="muted">Settings to decide with care come first.</p>
+  <div id="table"></div>
+  <h2>What Anuvak may do in this browser</h2>
+  <ul id="may"></ul>
+  <h2>What does not protect you</h2>
+  <ul>
+    <li>A program that controls the browser from outside makes key presses that count as real.</li>
+    <li>Someone who controls this computer while the browser is open can read what is in memory, an AI key included.</li>
+    <li>Other extensions with access to all websites can read and change the same pages as Anuvak.</li>
+    <li>A website can notice the one element that Anuvak adds to a page. It carries no name of Anuvak, but a site that looks for it can guess that a screen reader extension is running. Pause Anuvak on a site that should not know.</li>
+    <li>The link check cannot see where a name leads, unless you let it ask a name service.</li>
+    <li>The spending guard for AI help counts requests, not money. Set a limit at the AI service too.</li>
+  </ul>
+</main>
+<script src="../content/core.js"></script>
+<script src="../content/a11y.js"></script>
+<script src="../content/speech.js"></script>
+<script src="../content/translate.js"></script>
+<script src="../content/buffer.js"></script>
+<script src="../content/ui.js"></script>
+<script src="../content/reader.js"></script>
+<script src="../content/focus.js"></script>
+<script src="../content/ai.js"></script>
+<script src="../content/keys.js"></script>
+<script src="../content/touch.js"></script>
+<script src="../content/main.js"></script>
+<script src="../settings-info.js"></script>
+<script src="privacy.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Checklist page</title>
+<style>.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }</style>
+</head>
+<body>
+<main>
+<h1>Checklist</h1>
+<h2>Hidden content</h2>
+<p id="vis">Shown one. <span aria-hidden="true">HiddenAria</span> <span style="display:none">HiddenDisplay</span> <span style="visibility:hidden">HiddenVis <span style="visibility:visible">ShownBack</span></span> <span hidden>HiddenAttr</span> <span class="sr-only">ShownSrOnly</span></p>
+<div inert><p>HiddenInert</p></div>
+<details><summary>More</summary><p>HiddenDetails</p></details>
+<div style="content-visibility:hidden"><p>HiddenCV</p></div>
+
+<h2>States</h2>
+<p><button id="b-exp" aria-expanded="false">Menu</button></p>
+<p><button id="b-press" aria-pressed="true">Bold</button></p>
+<p><input id="i-inv" aria-label="Email" aria-invalid="true"></p>
+<p><a id="a-cur" href="#x" aria-current="page">Home</a></p>
+<p><button id="b-dis" disabled>Send</button></p>
+<p><span role="checkbox" id="c-mix" aria-checked="mixed" tabindex="0">Select all</span></p>
+<div role="tablist"><span role="tab" id="t-sel" aria-selected="true" tabindex="0">First tab</span></div>
+
+<h3>Level three</h3>
+<h4>Level four</h4>
+<h5>Level five</h5>
+<h6>Level six</h6>
+
+<h2>Shadow</h2>
+<div id="host-open"><span slot="s">SlottedText</span></div>
+<div id="host-closed"></div>
+<script>
+  document.getElementById('host-open').attachShadow({ mode: 'open' }).innerHTML = '<p>ShadowBefore</p><slot name="s"></slot><button>ShadowButton</button>';
+  document.getElementById('host-closed').attachShadow({ mode: 'closed' }).innerHTML = '<p>ClosedShadowText</p>';
+</script>
+
+<h2 lang="fr">Bonjour le monde</h2>
+<p lang="de">Guten Tag</p>
+
+<h2>Live</h2>
+<div id="polite" aria-live="polite"></div>
+<div id="assert" aria-live="assertive"></div>
+<div id="atomic" aria-live="polite" aria-atomic="true">Score: <span id="score">1</span></div>
+<div id="busy" aria-live="polite" aria-busy="true"></div>
+<div id="off" aria-live="off"></div>
+
+<h2>Dialog</h2>
+<p><button id="open" onclick="document.getElementById('dlg').showModal()">Open dialog</button></p>
+<dialog id="dlg"><h2>Dialog title</h2><p>InsideDialog</p><button id="close" onclick="document.getElementById('dlg').close()">Close</button></dialog>
+<div id="amodal" role="dialog" aria-modal="true" aria-label="Custom" hidden><p>InsideCustom</p><button>Ok</button></div>
+<p>AfterDialogs</p>
+<p id="dict">WCAG and 12px sizes</p>
+</main>
+</body>
+</html>

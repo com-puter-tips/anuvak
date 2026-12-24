@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anuvak test page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .hidden { display: none; }
+  table { border-collapse: collapse; } td, th { border: 1px solid #999; padding: 4px 8px; }
+</style>
+</head>
+<body>
+<a href="#main" class="sr-only">Skip to content</a>
+<header>
+  <p>Site banner</p>
+  <nav aria-label="Primary"><ul><li><a href="#one">Home</a></li><li><a href="#two" aria-current="page">Products</a></li></ul></nav>
+</header>
+<main id="main">
+  <h1>Welcome to the test page</h1>
+  <p>This paragraph has a <a href="https://example.com/docs">documentation link</a> in the middle and some more words after it.</p>
+  <h2 id="one">Lists</h2>
+  <ul><li>Apples</li><li>Pears</li></ul>
+  <ol><li>First step</li><li>Second step</li></ol>
+  <h2 id="two">Data table</h2>
+  <table>
+    <caption>Prices</caption>
+    <thead><tr><th>Item</th><th>Price</th><th>Stock</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Widget</th><td>$5</td><td>12</td></tr>
+      <tr><th scope="row">Gadget</th><td>$9</td><td></td></tr>
+    </tbody>
+  </table>
+  <h2>Form</h2>
+  <form aria-label="Sign up" onsubmit="return false">
+    <p><label for="name">Full name</label> <input id="name" type="text" required></p>
+    <p><label><input type="checkbox" id="news"> Subscribe to news</label></p>
+    <fieldset><legend>Plan</legend>
+      <label><input type="radio" name="plan" value="a" checked> Basic</label>
+      <label><input type="radio" name="plan" value="b"> Pro</label>
+    </fieldset>
+    <p><label for="color">Color</label> <select id="color"><option>Red</option><option selected>Green</option><option>Blue</option></select></p>
+    <p><label for="vol">Volume</label> <input id="vol" type="range" min="0" max="10" value="4"></p>
+    <p><label for="notes">Notes</label> <textarea id="notes">line one
+line two</textarea></p>
+    <p><button type="submit" id="send">Send form</button></p>
+  </form>
+  <h2>Widgets</h2>
+  <p><button id="exp" aria-expanded="false" onclick="var o=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',String(!o));document.getElementById('panel').hidden=o;">Details</button></p>
+  <div id="panel" hidden>Panel text is now visible</div>
+  <div role="tablist" aria-label="Views"><button role="tab" aria-selected="true">Day</button><button role="tab" aria-selected="false">Week</button></div>
+  <p><button id="liveBtn" onclick="document.getElementById('live').textContent='Saved successfully'">Save</button></p>
+  <div id="live" role="status"></div>
+  <p><img src="data:image/gif;base64,R0lGODlhAQABAIAAAP8AAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" width="40" height="40" alt="A red square">
+     <img src="data:image/gif;base64,R0lGODlhAQABAIAAAP8AAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" width="40" height="40" alt=""></p>
+  <blockquote><p>Quoted words here.</p></blockquote>
+  <hr>
+  <p lang="fr">Bonjour le monde</p>
+  <div aria-hidden="true">Invisible to assistive technology</div>
+  <p class="hidden">Display none text</p>
+  <iframe title="Embedded frame" srcdoc="&lt;p&gt;Inside the frame&lt;/p&gt;" width="300" height="60"></iframe>
+  <details><summary>More info</summary><p>Secret details</p></details>
+</main>
+<footer><p>Footer text</p></footer>
+</body>
+</html>

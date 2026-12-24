@@ -1,0 +1,42 @@
+/* Anuvak reading view. Plain, steady, nothing moves by itself. */
+body.read { max-width: 46rem; margin: 0 auto; padding: 12px 20px 120px; }
+body.read #top { position: sticky; top: 0; background: var(--bg, Canvas); padding: 8px 0; border-bottom: 1px solid var(--line); z-index: 2; }
+#bar { display: flex; gap: 10px; flex-wrap: wrap; }
+.ctl { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; font-size: 16px; }
+.ctl svg { width: 22px; height: 22px; flex: none; fill: currentColor; }
+.ctl.main { font-weight: 700; }
+#more label { display: flex; gap: 6px; align-items: center; }
+#text { font-size: calc(18px * var(--read-size, 1.2)); line-height: 1.7; }
+#text h1, #text h2, #text h3, #text h4, #text h5, #text h6 { line-height: 1.3; margin: 1.2em 0 0.4em; }
+#text p, #text li { margin: 0.7em 0; }
+#text figure { margin: 1em 0; }
+#text figure img { max-width: 100%; height: auto; display: block; }
+#text figcaption { color: var(--muted); font-size: 0.85em; }
+.sent { cursor: pointer; border-radius: 4px; }
+.sent.now { background: #ffe58a; color: #111; box-shadow: 0 0 0 3px #ffe58a; }
+.word.now { background: #ff9d2e; color: #000; border-radius: 3px; }
+body.read.mask #text .sent:not(.now), body.read.mask #text figcaption { opacity: 0.35; }
+/* Calm mode: one block at a time, three big buttons, nothing else. */
+body.read.calm { max-width: 40rem; padding-top: 24px; }
+body.read.calm #from, body.read.calm #more, body.read.calm #back { display: none; }
+body.read.calm #top { position: fixed; top: auto; bottom: 0; left: 0; right: 0; border-bottom: 0; border-top: 1px solid var(--line); padding: 12px 16px; }
+body.read.calm #bar { justify-content: center; gap: 18px; }
+body.read.calm .ctl { min-height: 72px; min-width: 120px; font-size: 22px; flex-direction: column; justify-content: center; gap: 4px; border-radius: 14px; }
+body.read.calm .ctl svg { width: 34px; height: 34px; }
+body.read.calm #text { font-size: calc(26px * var(--read-size, 1.2)); line-height: 1.8; min-height: 50vh; display: flex; flex-direction: column; justify-content: center; }
+body.read.calm #text > *:not(.here) { display: none; }
+body.read.calm #text ul.here > li:not(.here) { display: none; }
+body.read.calm #text ul.here { list-style: none; padding: 0; }
+body.read.calm #status { text-align: center; }
+#hold { position: relative; overflow: hidden; margin: 8px auto; display: block; font-size: 13px; padding: 8px 14px; }
+#hold .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(120, 120, 120, 0.35); pointer-events: none; }
+body.read.calm #foot { position: fixed; top: 6px; right: 8px; }
+@media (prefers-reduced-motion: no-preference) { #hold .fill { transition: none; } }
+
+/* spoken commands */
+body.read #listen.on::before { content: ''; display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; background: #b00020; margin-right: 0.4em; }
+
+/* the second language: the sentence that is read, translated on this device */
+body.read #second { margin: 6px 0 0; padding: 6px 10px; border-left: 4px solid #2a6fb0; font-size: calc(1rem * var(--read-size, 1.2)); line-height: 1.5; }
+body.read #second.now { background: #ffe58a; color: #111; }
+body.read.calm #second { text-align: center; border-left: 0; }

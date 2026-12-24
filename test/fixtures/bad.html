@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Bad</title>
+<meta name="viewport" content="width=device-width, user-scalable=no">
+<style>a.plain { text-decoration: none; color: #1a1aff; } .tiny { width: 10px; height: 10px; padding: 0; border: 0; appearance: none; display: inline-block; background: #333; } button:focus { outline: none; }</style>
+</head>
+<body>
+<h1>Problems page</h1>
+<h3>Skipped a level</h3>
+<h2></h2>
+<p style="color:#aaaaaa;background:#ffffff">This gray text is too faint to read comfortably for many people.</p>
+<p style="text-align:justify">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+<p>Normal text with a <a class="plain" href="page2.html">second page</a> link, and <a href="page2.html">click here</a>, and a <a href="files/report.pdf">yearly report</a>.</p>
+<p><a href="page2.html"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAP8AAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" width="30" height="30"></a>
+   <img src="data:image/gif;base64,R0lGODlhAQABAIAAAP8AAP///yH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" width="30" height="30" alt="image.png">
+   <a href="#">Top</a></p>
+<button></button> <button class="tiny" aria-label="Tiny"></button>
+<a href="page2.html"><button>Nested</button></a>
+<form action="http://example.com/post">
+  <input type="text" id="dup"> <input type="text" placeholder="Email address" name="email">
+  <label for="dup">First</label> <span id="dup">Second</span>
+  <input type="radio" name="size" value="s" aria-label="Small"> <input type="radio" name="size" value="l" aria-label="Large">
+</form>
+<select><option>One</option><option>Two</option></select>
+<div onclick="void 0">Clickable div</div>
+<div tabindex="5">Jumps the queue</div>
+<div role="buton">Typo role</div>
+<div aria-labeledby="x">Typo attribute</div>
+<div aria-hidden="true"><button>Hidden but focusable</button></div>
+<ul><div>Not a list item</div><li>Item</li></ul>
+<table><tr><td>Name</td><td>Age</td></tr><tr><td>Ada</td><td>36</td></tr></table>
+<iframe srcdoc="<p>x</p>" width="100" height="40"></iframe>
+<video width="100" height="40"></video>
+<marquee>Moving</marquee>
+<object data="missing.swf" width="40" height="20"></object>
+<div role="img" style="width:20px;height:20px;background:#ccc"></div>
+<p><a href="#nowhere">Jump to a missing section</a></p>
+<p><strong>Looks like a heading</strong></p>
+<p></p>
+<div aria-expanded="yes">Bad state value</div>
+<input type="text" aria-label="Mail" autocomplete="emial">
+<font>Old markup</font>
+<p style="line-height: 1 !important">Spacing that readers cannot change.</p>
+<p>We will recieve the documnet tomorrow and send the accessibilty report.</p>
+</body>
+</html>

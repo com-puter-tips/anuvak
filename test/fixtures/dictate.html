@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dictation test page</title></head>
+<body>
+<h1>Dictation test page</h1>
+<form onsubmit="return false">
+<p><label for="msg">Message</label> <input id="msg" type="text" value="Hello world"></p>
+<p><label for="note">Note</label> <textarea id="note"></textarea></p>
+<p><label for="mail">Email</label> <input id="mail" type="email"></p>
+<p><label for="pw">Password</label> <input id="pw" type="password"></p>
+<p><label for="card">Card</label> <input id="card" type="text" autocomplete="cc-number"></p>
+<p><label for="ro">Fixed</label> <input id="ro" type="text" readonly value="fixed"></p>
+<p><label for="num">Number</label> <input id="num" type="number"></p>
+<div id="rich" contenteditable="true" aria-label="Rich text">Dear team</div>
+<p><button id="btn" type="button">A button</button></p>
+</form>
+<iframe id="fr" title="Inner frame" srcdoc="<label for='in'>Inside</label> <input id='in' type='text'>"></iframe>
+<script>window.events = []; document.addEventListener('input', function (e) { window.events.push(e.target.id + ':' + e.inputType + ':' + (e.data || '')); }, true);</script>
+</body>
+</html>

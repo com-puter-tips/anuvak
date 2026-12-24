@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuvak: check a Word or PowerPoint file</title>
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<main id="docs">
+  <h1>Check a Word or PowerPoint file</h1>
+  <p id="intro">Choose a Word file (.docx) or a PowerPoint file (.pptx). Anuvak reads it on this computer, lists what makes it hard to use with a screen reader, and can save a corrected copy. The file is not sent anywhere, and your original file is never changed.</p>
+  <p><label for="file">File to check</label> <input id="file" type="file" accept=".docx,.pptx"></p>
+  <p id="status" role="status"></p>
+  <section id="result" hidden>
+    <h2>Summary</h2>
+    <p id="sum"></p>
+    <h2>What Anuvak can fix for you</h2>
+    <p id="fix-note" class="muted"></p>
+    <div id="fix"></div>
+    <p><button id="save" type="button" disabled>Save a corrected copy</button> <span id="save-note" class="muted"></span></p>
+    <h2>Everything that was found</h2>
+    <div id="list"></div>
+  </section>
+</main>
+<script src="../content/core.js"></script>
+<script src="../content/a11y.js"></script>
+<script src="../content/speech.js"></script>
+<script src="../content/translate.js"></script>
+<script src="../content/buffer.js"></script>
+<script src="../content/ui.js"></script>
+<script src="../content/reader.js"></script>
+<script src="../content/focus.js"></script>
+<script src="../content/ai.js"></script>
+<script src="../content/keys.js"></script>
+<script src="../content/touch.js"></script>
+<script src="../content/main.js"></script>
+<script src="zip.js"></script>
+<script src="check.js"></script>
+<script src="docs.js"></script>
+</body>
+</html>

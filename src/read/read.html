@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuvak reading view</title>
+<link rel="stylesheet" href="../ui.css">
+<link rel="stylesheet" href="read.css">
+</head>
+<body class="read">
+<header id="top">
+  <p id="from" class="muted"></p>
+  <div id="bar" role="toolbar" aria-label="Reading controls">
+    <button id="back" type="button" class="ctl"></button>
+    <button id="play" type="button" class="ctl main"></button>
+    <button id="again" type="button" class="ctl"></button>
+    <button id="next" type="button" class="ctl"></button>
+  </div>
+  <div id="more" class="row">
+    <label for="speed"><span id="speed-label"></span> <input id="speed" type="range" min="0.5" max="2" step="0.1"></label>
+    <label for="size"><span id="size-label"></span> <input id="size" type="range" min="1" max="2.4" step="0.1"></label>
+    <label class="check" for="mask"><input id="mask" type="checkbox"> <span id="mask-label"></span></label>
+    <label class="check" for="pictures"><input id="pictures" type="checkbox"> <span id="pictures-label"></span></label>
+    <label class="check" for="calm"><input id="calm" type="checkbox"> <span id="calm-label"></span></label>
+    <label for="second-lang"><span id="second-label"></span> <select id="second-lang"></select></label>
+    <label for="second-say"><span id="say-label"></span> <select id="second-say"></select></label>
+    <button id="listen" type="button" hidden></button>
+  </div>
+  <p id="status" role="status"></p>
+  <p id="second" hidden></p>
+</header>
+<main id="text"></main>
+<footer id="foot">
+  <button id="hold" type="button" hidden></button>
+</footer>
+<script src="../content/core.js"></script>
+<script src="../content/speech.js"></script>
+<script src="../content/translate.js"></script>
+<script src="../dictate/listen.js"></script>
+<script src="read.js"></script>
+</body>
+</html>

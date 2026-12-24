@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuvak options and keyboard help</title>
+<link rel="stylesheet" href="../ui.css">
+</head>
+<body>
+<main>
+  <h1>Anuvak options and keyboard help</h1>
+  <p id="welcome" class="card" hidden>Anuvak is installed and the screen reader is on. This page reads itself: use the Down arrow to read line by line, H to jump between headings, and Control to stop speech. Reload any tabs that were already open so Anuvak can start in them.</p>
+  <p class="muted">Changes are saved as soon as you make them. To check that Anuvak works in this browser, <a href="../selftest/selftest.html">run the self-test</a>. Under every setting you find what it means for your privacy and security, and the <a href="../privacy/privacy.html">privacy page</a> shows it all in one place.</p>
+  <div id="settings"></div>
+  <h2>Keyboard commands</h2>
+  <p>The screen reader key is <kbd>Insert</kbd>, or the extra modifier chosen above. With the default, hold <kbd>Control</kbd>+<kbd>Alt</kbd> (<kbd>Control</kbd>+<kbd>Option</kbd> on a Mac). Tap <kbd>Control</kbd> to stop speech and tap <kbd>Shift</kbd> to pause or resume.</p>
+  <p>The screen reader key also works as a prefix: press <kbd>Control</kbd>+<kbd>;</kbd>, let go, then press the command key. Tor Browser, Mullvad Browser and Firefox with resist fingerprinting switched on hide the Alt key and the modifier keys from web pages, so there <kbd>Control</kbd>+<kbd>Alt</kbd> and the taps on <kbd>Control</kbd> and <kbd>Shift</kbd> do not work. Use <kbd>Insert</kbd> or the prefix, and any other key to stop speech.</p>
+  <p>Every command can be moved to another key: press <strong>Change</strong> next to it, then the new key.</p>
+  <p id="keystatus" role="status" class="muted"></p>
+  <div id="commands"></div>
+  <h2>What a browser extension cannot do</h2>
+  <ul>
+    <li>Read the browser's own toolbar, address bar, tabs, menus and settings pages, or any other app. Use the operating system screen reader for those.</li>
+    <li>Run on the extension store pages and built-in browser pages, where browsers block all extensions.</li>
+    <li>Tell visited links from unvisited ones. Browsers hide that from page scripts.</li>
+    <li>Drive a refreshable braille display or recognize text in images, including scanned PDFs.</li>
+    <li>Read inside the browser's own PDF viewer. Anuvak opens PDFs in its own reader instead, and needs Allow access to file URLs turned on for PDFs stored on this computer.</li>
+  </ul>
+</main>
+<script src="../content/core.js"></script>
+<script src="../content/a11y.js"></script>
+<script src="../content/speech.js"></script>
+<script src="../content/translate.js"></script>
+<script src="../content/buffer.js"></script>
+<script src="../content/ui.js"></script>
+<script src="../content/reader.js"></script>
+<script src="../content/focus.js"></script>
+<script src="../content/ai.js"></script>
+<script src="../content/keys.js"></script>
+<script src="../content/touch.js"></script>
+<script src="../content/main.js"></script>
+<script src="../settings-info.js"></script>
+<script src="options.js"></script>
+</body>
+</html>

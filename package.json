@@ -1,0 +1,16 @@
+{
+  "name": "anuvak-screen-reader",
+  "version": "1.17.0",
+  "private": true,
+  "description": "Free screen reader and page checker extension for Chrome, Firefox and Safari",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node scripts/test-all.mjs chromium",
+    "safari": "sh scripts/safari.sh",
+    "lint:firefox": "web-ext lint -s dist/firefox",
+    "test:firefox": "node scripts/build.mjs && node scripts/test-all.mjs firefox",
+    "test:all": "node scripts/build.mjs && node scripts/test-all.mjs"
+  }
+}

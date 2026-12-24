@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-anuvak-defer>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuvak PDF reader</title>
+<link rel="stylesheet" href="../ui.css">
+</head>
+<body class="pdf">
+<header id="bar">
+  <p><strong id="name">Loading the PDF.</strong> <span class="muted">Anuvak PDF reader</span></p>
+  <ul id="facts" class="facts"></ul>
+  <details id="fixes" hidden>
+    <summary id="fixes-sum">What to fix in this document</summary>
+    <ol id="fixes-list"></ol>
+    <p id="fixes-note" class="muted"></p>
+    <p><button id="fixes-ai" type="button" hidden>Ask AI how to fix this document</button></p>
+    <p id="fixes-status" class="muted"></p>
+    <div id="fixes-out" class="advice-box"></div>
+  </details>
+  <p class="row">
+    <a id="original" href="#">Open in the browser's own PDF viewer</a>
+    <button id="images" type="button" aria-pressed="false">Show page images</button>
+  </p>
+  <p id="progress" class="muted"></p>
+</header>
+<main id="doc"></main>
+<script src="../content/core.js"></script>
+<script src="../content/a11y.js"></script>
+<script src="../content/speech.js"></script>
+<script src="../content/translate.js"></script>
+<script src="../content/buffer.js"></script>
+<script src="../content/ui.js"></script>
+<script src="../content/reader.js"></script>
+<script src="../content/focus.js"></script>
+<script src="../content/ai.js"></script>
+<script src="../content/keys.js"></script>
+<script src="../content/touch.js"></script>
+<script src="../content/main.js"></script>
+<script src="compat.js"></script>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

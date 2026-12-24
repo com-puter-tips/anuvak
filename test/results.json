@@ -1,0 +1,299 @@
+{
+  "date": "2026-12-23T18:16:59.633Z",
+  "browsers": {
+    "chromium": "Chromium 158.0.8127.107",
+    "firefox": "Firefox 155.0"
+  },
+  "passed": 2169,
+  "failed": 0,
+  "suites": [
+    {
+      "engine": "chromium",
+      "suite": "Screen reader, mocked extension API",
+      "file": "test/run.mjs",
+      "passed": 145,
+      "failed": 0,
+      "completed": true,
+      "seconds": 44
+    },
+    {
+      "engine": "chromium",
+      "suite": "Page checker, mocked extension API",
+      "file": "test/audit.mjs",
+      "passed": 62,
+      "failed": 0,
+      "completed": true,
+      "seconds": 3
+    },
+    {
+      "engine": "chromium",
+      "suite": "Build guide checklist",
+      "file": "test/guide.mjs",
+      "passed": 38,
+      "failed": 0,
+      "completed": true,
+      "seconds": 5
+    },
+    {
+      "engine": "chromium",
+      "suite": "Guards: libraries, permissions, policy, network, disk",
+      "file": "test/guard.mjs",
+      "passed": 40,
+      "failed": 0,
+      "completed": true,
+      "seconds": 0
+    },
+    {
+      "engine": "chromium",
+      "suite": "Accuracy: W3C tests and the browser tree",
+      "file": "test/fidelity.mjs",
+      "passed": 6,
+      "failed": 0,
+      "completed": true,
+      "seconds": 11
+    },
+    {
+      "engine": "chromium",
+      "suite": "Touch controls, as a phone",
+      "file": "test/touch.mjs",
+      "passed": 65,
+      "failed": 0,
+      "completed": true,
+      "seconds": 14
+    },
+    {
+      "engine": "chromium",
+      "suite": "Translation, stand-in translator",
+      "file": "test/translate.mjs",
+      "passed": 58,
+      "failed": 0,
+      "completed": true,
+      "seconds": 28
+    },
+    {
+      "engine": "chromium",
+      "suite": "AI help, stand-in background",
+      "file": "test/ai.mjs",
+      "passed": 153,
+      "failed": 0,
+      "completed": true,
+      "seconds": 40
+    },
+    {
+      "engine": "chromium",
+      "suite": "AI help in the real extension, stand-in model and service",
+      "file": "test/ai-extension.mjs",
+      "passed": 97,
+      "failed": 0,
+      "completed": true,
+      "seconds": 36
+    },
+    {
+      "engine": "chromium",
+      "suite": "PDF reader in the real extension",
+      "file": "test/pdf.mjs",
+      "passed": 35,
+      "failed": 0,
+      "completed": true,
+      "seconds": 15
+    },
+    {
+      "engine": "chromium",
+      "suite": "Real extension, Chrome package",
+      "file": "test/extension.mjs",
+      "passed": 119,
+      "failed": 0,
+      "completed": true,
+      "seconds": 72
+    },
+    {
+      "engine": "chromium",
+      "suite": "Real extension, Edge package",
+      "file": "test/extension.mjs",
+      "passed": 119,
+      "failed": 0,
+      "completed": true,
+      "seconds": 72
+    },
+    {
+      "engine": "chromium",
+      "suite": "Real extension, Opera package",
+      "file": "test/extension.mjs",
+      "passed": 119,
+      "failed": 0,
+      "completed": true,
+      "seconds": 72
+    },
+    {
+      "engine": "chromium",
+      "suite": "Built-in voice, Chrome package",
+      "file": "test/voice.mjs",
+      "passed": 35,
+      "failed": 0,
+      "completed": true,
+      "seconds": 44
+    },
+    {
+      "engine": "chromium",
+      "suite": "Built-in voice, Edge package",
+      "file": "test/voice.mjs",
+      "passed": 35,
+      "failed": 0,
+      "completed": true,
+      "seconds": 45
+    },
+    {
+      "engine": "chromium",
+      "suite": "Built-in voice, Opera package",
+      "file": "test/voice.mjs",
+      "passed": 35,
+      "failed": 0,
+      "completed": true,
+      "seconds": 45
+    },
+    {
+      "engine": "chromium",
+      "suite": "Lean build: without AI help and the built-in voice",
+      "file": "test/lean.mjs",
+      "passed": 14,
+      "failed": 0,
+      "completed": true,
+      "seconds": 6
+    },
+    {
+      "engine": "chromium",
+      "suite": "Connection for AI tools: bridge, helper program, question window",
+      "file": "test/mcp.mjs",
+      "passed": 42,
+      "failed": 0,
+      "completed": true,
+      "seconds": 55
+    },
+    {
+      "engine": "chromium",
+      "suite": "Reading view: main text, marks, calm mode, Hindi and Gujarati",
+      "file": "test/read.mjs",
+      "passed": 44,
+      "failed": 0,
+      "completed": true,
+      "seconds": 28
+    },
+    {
+      "engine": "chromium",
+      "suite": "Reading view in two languages: translated on the device",
+      "file": "test/read2.mjs",
+      "passed": 18,
+      "failed": 0,
+      "completed": true,
+      "seconds": 16
+    },
+    {
+      "engine": "chromium",
+      "suite": "Dictation and spoken commands: on the device only",
+      "file": "test/listen.mjs",
+      "passed": 68,
+      "failed": 0,
+      "completed": true,
+      "seconds": 23
+    },
+    {
+      "engine": "chromium",
+      "suite": "Document checker: Word and PowerPoint files, fixes written into a copy",
+      "file": "test/docs.mjs",
+      "passed": 43,
+      "failed": 0,
+      "completed": true,
+      "seconds": 3
+    },
+    {
+      "engine": "firefox",
+      "suite": "Screen reader, mocked extension API",
+      "file": "test/run.mjs",
+      "passed": 145,
+      "failed": 0,
+      "completed": true,
+      "seconds": 55
+    },
+    {
+      "engine": "firefox",
+      "suite": "Page checker, mocked extension API",
+      "file": "test/audit.mjs",
+      "passed": 62,
+      "failed": 0,
+      "completed": true,
+      "seconds": 6
+    },
+    {
+      "engine": "firefox",
+      "suite": "Build guide checklist",
+      "file": "test/guide.mjs",
+      "passed": 38,
+      "failed": 0,
+      "completed": true,
+      "seconds": 7
+    },
+    {
+      "engine": "firefox",
+      "suite": "Guards: libraries, permissions, policy, network, disk",
+      "file": "test/guard.mjs",
+      "passed": 40,
+      "failed": 0,
+      "completed": true,
+      "seconds": 0
+    },
+    {
+      "engine": "firefox",
+      "suite": "Touch controls, touch screen",
+      "file": "test/touch.mjs",
+      "passed": 65,
+      "failed": 0,
+      "completed": true,
+      "seconds": 17
+    },
+    {
+      "engine": "firefox",
+      "suite": "Translation, stand-in translator",
+      "file": "test/translate.mjs",
+      "passed": 58,
+      "failed": 0,
+      "completed": true,
+      "seconds": 36
+    },
+    {
+      "engine": "firefox",
+      "suite": "AI help, stand-in background",
+      "file": "test/ai.mjs",
+      "passed": 153,
+      "failed": 0,
+      "completed": true,
+      "seconds": 45
+    },
+    {
+      "engine": "firefox",
+      "suite": "Accuracy: W3C tests",
+      "file": "test/fidelity.mjs",
+      "passed": 3,
+      "failed": 0,
+      "completed": true,
+      "seconds": 22
+    },
+    {
+      "engine": "firefox",
+      "suite": "Real add-on, Firefox package",
+      "file": "test/firefox.mjs",
+      "passed": 110,
+      "failed": 0,
+      "completed": true,
+      "seconds": 68
+    },
+    {
+      "engine": "firefox",
+      "suite": "Real add-on, strict privacy settings",
+      "file": "test/firefox.mjs",
+      "passed": 105,
+      "failed": 0,
+      "completed": true,
+      "seconds": 108
+    }
+  ]
+}

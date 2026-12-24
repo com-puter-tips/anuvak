@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-anuvak-defer data-anuvak-checker>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anuvak self-test</title>
+<link rel="stylesheet" href="../ui.css">
+<style>
+  #summary { font-size: 1.5rem; font-weight: 700; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 10px; border-bottom: 1px solid #c9d1e0; }
+  td.pass { color: #0b6b2b; font-weight: 700; } td.fail { color: #b00020; font-weight: 700; } td.note { color: #7a4b00; font-weight: 700; }
+  #plain { width: 100%; box-sizing: border-box; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+  #fixture { border: 1px dashed #8a94a8; padding: 10px; margin-top: 24px; }
+  #f-pseudo::before { content: "New "; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Anuvak self-test</h1>
+  <p>This page checks, inside this browser, that the screen reader engine, the page checker, the PDF engine and the extension plumbing work. Nothing leaves the computer.</p>
+  <p id="summary" role="status">Running the checks.</p>
+  <p><button id="again" type="button">Run again</button> <button id="speak" type="button">Speak a test sentence</button> <button id="copy" type="button">Copy results</button> <button id="grant" type="button" hidden>Allow Anuvak on all websites</button></p>
+  <h2>Results as text</h2>
+  <textarea id="plain" rows="27" readonly aria-label="Results as text"></textarea>
+  <h2>Results as a table</h2>
+  <table>
+    <thead><tr><th scope="col">Result</th><th scope="col">Check</th><th scope="col">Details</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <section id="fixture" aria-label="Test content">
+    <p class="muted">Test content for the checks above. It holds two deliberate mistakes: an image without a description and a paragraph that is too faint.</p>
+    <nav id="f-nav" aria-label="Main"><a id="f-link" href="#fixture">Contact us</a> <a id="f-hid" href="#fixture">Read <span hidden>secret </span>more</a></nav>
+    <h2 id="f-h2">Opening hours</h2>
+    <p>We are open every weekday.</p>
+    <img id="f-img" alt="Company logo" src="../icons/icon32.png" width="32" height="32">
+    <img id="f-bad" src="../icons/icon16.png" width="16" height="16">
+    <p id="f-faint" style="color: #999; background: #fff;">Faint text for the contrast check.</p>
+    <p><button id="f-btn" type="button" aria-label="Close dialog">X</button> <button id="f-pseudo" type="button">message</button></p>
+    <p><label for="f-input">Email address</label> <input id="f-input" type="email" autocomplete="email"></p>
+    <p><label><input id="f-check" type="checkbox"> Subscribe</label></p>
+    <p><span id="f-a">Billing</span> <span id="f-b">Name</span> <input id="f-lb" type="text" aria-labelledby="f-a f-b" autocomplete="name"></p>
+    <p><label for="f-select">Day</label> <select id="f-select"><option>Monday</option><option selected>Tuesday</option></select></p>
+    <table id="f-table"><caption>Prices</caption><tr><th scope="col">Item</th><th scope="col">Price</th></tr><tr><td>Tea</td><td>2 dollars</td></tr></table>
+    <ul id="f-list"><li>First</li><li>Second</li></ul>
+    <div id="f-live" role="status"></div>
+  </section>
+</main>
+<script src="../content/core.js"></script>
+<script src="../content/a11y.js"></script>
+<script src="../content/speech.js"></script>
+<script src="../content/translate.js"></script>
+<script src="../content/buffer.js"></script>
+<script src="../content/ui.js"></script>
+<script src="../content/reader.js"></script>
+<script src="../content/focus.js"></script>
+<script src="../content/ai.js"></script>
+<script src="../content/keys.js"></script>
+<script src="../content/touch.js"></script>
+<script src="../content/rules.js"></script>
+<script src="../content/audit.js"></script>
+<script src="../content/main.js"></script>
+<script src="../pdf/compat.js"></script>
+<script src="selftest.js"></script>
+</body>
+</html>
